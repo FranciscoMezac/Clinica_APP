@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancelar Hora - VitalCare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirmar Cancelación</h4>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">¿Estás seguro que deseas cancelar la hora del paciente <strong>{{ object.paciente.nombre }}</strong> con el <strong>Dr(a). {{ object.doctor.apellido }}</strong>?</p>
+                <p>Programada para el: {{ object.fecha|date:"d/m/Y" }} a las {{ object.hora|time:"H:i" }}</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-around mt-4">
+                        <a href="{% url 'clinica:listar_horas' %}" class="btn btn-secondary">Volver</a>
+                        <button type="submit" class="btn btn-danger">Sí, Cancelar Hora</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

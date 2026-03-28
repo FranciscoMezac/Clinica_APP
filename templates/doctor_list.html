@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Doctores - VitalCare{% endblock %}
+
+{% block content %}
+<div class="row mb-3 align-items-center">
+    <div class="col-md-6">
+        <h2 class="mb-0">Directorio Médicos</h2>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{% url 'clinica:crear_doctor' %}" class="btn btn-success shadow-sm">+ Nuevo Doctor</a>
+        <a href="{% url 'clinica:panel_control' %}" class="btn btn-secondary shadow-sm">Volver al Panel</a>
+    </div>
+</div>
+
+<div class="card shadow border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Especialidad</th> <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctores %}
+                        <tr>
+                            <td>{{ doctor.id }}</td>
+                            <td>{{ doctor.nombre }}</td>
+                            <td>{{ doctor.apellido }}</td>
+                            <td>{{ doctor.especialidad }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'clinica:editar_doctor' doctor.id %}" class="btn btn-warning btn-sm shadow-sm text-dark">Modificar</a>
+                                <a href="{% url 'clinica:eliminar_doctor' doctor.id %}" class="btn btn-danger btn-sm shadow-sm">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                <em>No hay doctores registrados actualmente.</em>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

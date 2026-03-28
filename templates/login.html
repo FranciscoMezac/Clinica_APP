@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión - VitalCare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        
+        <div class="card mt-5 shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4>Bienvenido a VitalCare</h4>
+                <p class="mb-0">Por favor, inicie sesión</p>
+            </div>
+            
+            <div class="card-body">
+                <form method="post">
+                    
+                    {% csrf_token %}
+                    
+                    {{ form.as_p }}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">Ingresar al Sistema</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

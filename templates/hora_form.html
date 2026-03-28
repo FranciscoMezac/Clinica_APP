@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Agendar Hora Médica - VitalCare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-info">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Agendar Hora Médica</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'clinica:listar_horas' %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-info text-white">Guardar Hora</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

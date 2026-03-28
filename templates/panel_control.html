@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Control - VitalCare{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 rounded">
+    <div class="container-fluid">
+        <span class="navbar-brand">VitalCare - Panel de Control</span>
+        <div class="d-flex align-items-center">
+            <span class="navbar-text me-3 text-white">
+                Hola, <strong>{{ user.username }}</strong>
+            </span>
+            
+            <form action="{% url 'clinica:logout' %}" method="post" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="row mb-4">
+    <div class="col">
+        <h2>Bienvenido al Sistema de Gestión Médica</h2>
+        <p class="text-muted">Seleccione el módulo con el que desea trabajar hoy.</p>
+    </div>
+</div>
+
+<div class="row">
+    
+    <div class="col-md-4">
+        <div class="card-body text-center">
+            <h5 class="card-title text-primary">Pacientes</h5>
+            <p class="card-text">Registrar, modificar, eliminar y listar pacientes.</p>
+            
+            <div class="d-grid gap-2">
+                <a href="{% url 'clinica:crear_paciente' %}" class="btn btn-primary text-white">Registrar Paciente</a>
+                <a href="{% url 'clinica:listar_pacientes' %}" class="btn btn-outline-primary">Ver Lista</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-body text-center">
+            <h5 class="card-title text-success">Doctores</h5>
+            <p class="card-text">Registrar, modificar, eliminar y listar doctores.</p>
+            
+            <div class="d-grid gap-2">
+                <a href="{% url 'clinica:crear_doctor' %}" class="btn btn-success text-white">Registrar Doctor</a>
+                <a href="{% url 'clinica:listar_doctores' %}" class="btn btn-outline-success">Ver Lista</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-body text-center">
+            <h5 class="card-title text-info">Horas Médicas</h5>
+            <p class="card-text">Agendar, modificar, eliminar y listar citas médicas.</p>
+            
+            <div class="d-grid gap-2">
+                <a href="{% url 'clinica:crear_hora' %}" class="btn btn-info text-white">Agendar Hora</a>
+                <a href="{% url 'clinica:listar_horas' %}" class="btn btn-outline-info">Ver Agenda</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
